@@ -1,22 +1,64 @@
-## Development
+# AGENTS.md
 
-When starting the dev server, use background mode:
+## Project overview
 
-```
-astro dev --background
-```
+Marusya Cake — статический сайт авторской кондитерской в Уфе.
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+## Tech stack
 
-## Documentation
+- Astro
+- TypeScript
+- Tailwind CSS
+- npm
+- Node.js 24 LTS
 
-Full documentation: https://docs.astro.build
+## Architecture rules
 
-Consult these guides before working on related tasks:
+- Использовать статическую генерацию.
+- Не добавлять backend, SSR, API и базу данных.
+- Не собирать и не хранить персональные данные посетителей.
+- Не использовать аналитические трекеры и сторонние cookies.
+- Не подключать внешние CDN без согласования.
+- Хранить ассортимент, цены и начинки отдельно от UI.
+- Использовать локальные изображения и шрифты.
+- Не добавлять зависимости без необходимости.
 
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+## Code quality
+
+- Использовать строгую типизацию TypeScript.
+- Придерживаться принципов KISS, DRY, YAGNI.
+- Разделять бизнес-логику и UI.
+- Создавать переиспользуемые компоненты.
+- Не переусложнять архитектуру.
+- Обеспечивать мобильную адаптацию и доступность.
+
+## Business rules
+
+- Не придумывать цены, отзывы и условия заказа.
+- Не изменять согласованные бизнес-требования самостоятельно.
+- При обнаружении противоречий фиксировать их в документации.
+- Все расчёты стоимости выполнять в браузере.
+- Окончательная стоимость согласовывается с кондитером.
+
+## Workflow
+
+1. Изучи документацию и существующий код.
+2. Составь план реализации задачи.
+3. Внеси необходимые изменения.
+4. Проверь типизацию и сборку.
+5. Опиши результат и известные ограничения.
+
+## Commands
+
+- npm run dev — локальный запуск.
+- npm run build — production-сборка.
+- npm run preview — проверка production-сборки.
+- npm run check — проверка типов после настройки соответствующего скрипта.
+
+## Restrictions
+
+- Не публиковать сайт без разрешения.
+- Не выполнять разрушительные Git-команды.
+- Не отправлять данные и файлы во внешние сервисы без разрешения.
+- Не изменять файлы вне текущего проекта.
+- Не коммитить секреты и токены.
