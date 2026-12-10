@@ -1,4 +1,5 @@
 @import "tailwindcss" source("../");
+@source not "../data";
 
 @layer base {
   :focus-visible {
