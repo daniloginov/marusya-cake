@@ -1,5 +1,23 @@
 ---
+import type { ComponentProps } from 'astro/types';
+import CatalogCard from './CatalogCard.astro';
 import PageSection from './PageSection.astro';
+import { catalog } from '../data/catalog.ts';
+
+interface Props {
+  photos?: Readonly<Record<string, ComponentProps<typeof CatalogCard>['photo']>>;
+}
+
+const { photos } = Astro.props;
 ---
 
-<PageSection id="fillings" title="Начинки" variant="compact" />
+<PageSection id="fillings" title="Начинки" variant="compact">
+  <ul class="catalog-grid" role="list">
+    {catalog.fillings.map(({ id, name, description, note }) => (
+      <CatalogCard title={name} photo={photos?.[id]}>
+        <p>{description}</p>
+        {note && <p>{note}</p>}
+      </CatalogCard>
+    ))}
+  </ul>
+</PageSection>

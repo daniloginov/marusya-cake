@@ -1,5 +1,119 @@
 ---
+import type { ComponentProps } from 'astro/types';
+import CatalogCard from './CatalogCard.astro';
 import PageSection from './PageSection.astro';
+import { catalog } from '../data/catalog.ts';
+import type { AmountPrice, Catalog, ProductId, Range } from '../data/catalog.types.ts';
+
+interface Props {
+  photos?: Partial<Record<ProductId, ComponentProps<typeof CatalogCard>['photo']>>;
+}
+
+const { photos } = Astro.props;
+const { products, decor } = catalog;
+const numberFormat = new Intl.NumberFormat('ru', { useGrouping: false });
+const listFormat = new Intl.ListFormat('ru');
+const pluralRules = new Intl.PluralRules('ru');
+const range = (values: Range, scale = 1) =>
+  values.map(value => numberFormat.format(value / scale)).join('–');
+const listing = (items: readonly string[]) =>
+  listFormat.format(items.map(item => item.toLocaleLowerCase('ru')));
+
+function productFacts(product: Catalog['products'][number]): string[] {
+  switch (product.id) {
+    case 'bento':
+    case 'bento-maxi': {
+      const weight = product.weightGrams[0] >= 1000
+        ? `${range(product.weightGrams, 1000)} кг`
+        : `${range(product.weightGrams)} г`;
+      const people = pluralRules.select(product.servings[1]) === 'few' ? 'человека' : 'человек';
+      return [`${weight}, ${range(product.diameterCm)} см`, `${range(product.servings)} ${people}`];
+    }
+    case 'large-cake':
+      return [`${range(product.portionGrams)} г на гостя`];
+    case 'kartoshka':
+      return [`${product.weightGrams} г/шт.`, `от ${product.minQuantity} шт.`];
+    case 'cupcakes':
+      return [`от ${product.minQuantitySameFlavor} шт. одного вкуса`];
+    case 'chocolates':
+      return [`от ${product.minQuantity} шт.`];
+  }
+}
+
+function productPrice(price: AmountPrice<'cake' | 'kg' | 'piece'>): string {
+  const prefix = price.method === 'from' ? 'от ' : '';
+  const unit = { cake: '', kg: '/кг', piece: '/шт.' }[price.unit];
+  return `${prefix}${price.amountRub} ₽${unit}`;
+}
 ---
 
-<PageSection id="price" title="Прайс" variant="compact" />
+<PageSection id="price" title="Прайс" variant="compact">
+  <ul class="catalog-grid" role="list">
+    {products.map(product => (
+      <CatalogCard title={product.name} photo={photos?.[product.id]}>
+        {product.id === 'chocolates' ? (
+          <ul class="product-prices" role="list">
+            {product.sets.map(({ quantity, price }) => (
+              <li class="product-price">{price.amountRub} ₽ за {quantity} шт.</li>
+            ))}
+          </ul>
+        ) : (
+          <p class="product-price">{productPrice(product.price)}</p>
+        )}
+        <p>{productFacts(product).join(' · ')}</p>
+        {product.description && <p>{product.description}</p>}
+        {(product.id === 'bento' || product.id === 'bento-maxi') &&
+          decor.bento.productIds.includes(product.id) && (
+            <p>В стоимость входят {listing(decor.bento.included)}.</p>
+          )}
+        {product.id === 'cupcakes' && (
+          <p>В стоимость входит {listing(product.included)}. {product.extraNote}</p>
+        )}
+        {product.id === decor.largeCake.productId && (
+          <p>Дополнительное оформление — {listing(decor.largeCake.items)} — оплачивается отдельно. Стоимость рассчитывается индивидуально.</p>
+        )}
+      </CatalogCard>
+    ))}
+  </ul>
+
+  <div class="decor">
+    <h3 class="catalog-subtitle">Дополнительное оформление бенто</h3>
+    <dl class="catalog-rates">
+      {decor.bento.extras.map(({ name, price, note }) => (
+        <div>
+          <dt>{name}</dt>
+          <dd class:list={[{ 'receipt-price': price.method === 'receipt' }]}>
+            {price.method === 'receipt'
+              ? note
+              : `${price.method === 'from' ? 'от ' : '+'}${price.amountRub} ₽`}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</PageSection>
+
+<style>
+  .product-prices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-sm);
+  }
+
+  .product-price {
+    color: var(--color-brand);
+    font-size: 1.125rem;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+
+  .decor {
+    display: grid;
+    gap: var(--space-sm);
+    max-inline-size: 52rem;
+  }
+
+  .receipt-price {
+    font-weight: 400;
+  }
+</style>
