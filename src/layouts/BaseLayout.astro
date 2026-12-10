@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="data:," />
+    <title>{title}</title>
+  </head>
+  <body class="mx-auto max-w-3xl px-4 sm:px-6">
+    <a class="sr-only focus:not-sr-only" href="#main-content">К основному содержимому</a>
+    <slot name="header" />
+    <main id="main-content" tabindex="-1" class="space-y-7 py-8">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>
