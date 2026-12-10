@@ -1,4 +1,26 @@
-<section aria-labelledby="contacts-title">
-  <h2 id="contacts-title" class="text-xl font-semibold">Связаться</h2>
-  <slot />
+---
+import { catalog } from '../data/catalog.ts';
+
+interface Props {
+  label: string;
+  tone?: 'light' | 'dark';
+}
+
+const { label, tone = 'light' } = Astro.props;
+---
+
+<section class:list={['contact-band', { 'contact-band--dark': tone === 'dark' }]} aria-label={label}>
+  <div class="site-container contact-band__inner">
+    <h2 class="contact-band__title">Связаться</h2>
+    <ul class="contact-band__links">
+      {catalog.contacts.map(({ label: linkLabel, url }) => (
+        <li>
+          <a class="contact-link" href={url}>
+            <span>{linkLabel}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
 </section>

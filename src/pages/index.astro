@@ -13,20 +13,22 @@ import Footer from '../components/Footer.astro';
 import { catalog } from '../data/catalog.ts';
 
 const { siteName } = catalog.branding;
+const description = 'Авторская кондитерская в Уфе';
 ---
 
 <BaseLayout
   title={siteName}
-  description={`${siteName} — авторская кондитерская в Уфе.`}
+  description={`${siteName} — ${description}.`}
 >
   <Header slot="header" />
-  <Hero title={siteName} />
-  <ContactButtons />
+  <Hero description={description} />
+  <ContactButtons label="Связаться с кондитерской" />
   <About />
   <WorksGallery />
   <Fillings />
   <Packaging />
   <PriceList />
+  <ContactButtons label="Связаться после просмотра прайса" tone="dark" />
   <FAQ />
   <Footer slot="footer" />
 </BaseLayout>

@@ -1,0 +1,16 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  variant?: 'standard' | 'soft' | 'compact';
+}
+
+const { id, title, variant = 'standard' } = Astro.props;
+---
+
+<section class:list={['page-section', `page-section--${variant}`]} aria-labelledby={id}>
+  <div class="site-container page-section__inner">
+    <h2 id={id} tabindex="-1" class="section-title">{title}</h2>
+    <slot />
+  </div>
+</section>

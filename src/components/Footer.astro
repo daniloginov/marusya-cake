@@ -1,3 +1,10 @@
-<footer class="border-t py-4">
-  <a class="inline-block py-1 underline" href="#top">К началу страницы</a>
+---
+import Logo from './Logo.astro';
+---
+
+<footer class="site-footer">
+  <div class="site-container site-footer__inner">
+    <Logo variant="dark" class="site-footer__logo" />
+    <a href="#top" class="back-to-top">К началу страницы <span aria-hidden="true">↑</span></a>
+  </div>
 </footer>

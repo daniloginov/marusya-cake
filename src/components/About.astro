@@ -1,3 +1,8 @@
-<section aria-labelledby="about-title">
-  <h2 id="about-title" class="text-xl font-semibold">Обо мне</h2>
-</section>
+---
+import PageSection from './PageSection.astro';
+import { catalog } from '../data/catalog.ts';
+---
+
+<PageSection id="about-title" title="Обо мне">
+  <p class="about-copy">{catalog.about.text}</p>
+</PageSection>

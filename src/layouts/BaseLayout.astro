@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { catalog } from '../data/catalog.ts';
 
 interface Props {
   title: string;
@@ -7,10 +8,11 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const { brandColor, milkColor } = catalog.branding;
 ---
 
 <!doctype html>
-<html lang="ru">
+<html lang="ru" style={{ '--color-brand': brandColor, '--color-milk': milkColor }}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -18,10 +20,10 @@ const { title, description } = Astro.props;
     <link rel="icon" href="data:," />
     <title>{title}</title>
   </head>
-  <body class="mx-auto max-w-3xl px-4 sm:px-6">
-    <a class="sr-only focus:not-sr-only" href="#main-content">К основному содержимому</a>
+  <body>
+    <a class="skip-link" href="#main-content">К основному содержимому</a>
     <slot name="header" />
-    <main id="main-content" tabindex="-1" class="space-y-7 py-8">
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <slot name="footer" />

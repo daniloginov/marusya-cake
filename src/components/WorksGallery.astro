@@ -1,3 +1,10 @@
-<section aria-labelledby="works">
-  <h2 id="works" tabindex="-1" class="text-xl font-semibold">Работы</h2>
-</section>
+---
+import PageSection from './PageSection.astro';
+import { catalog } from '../data/catalog.ts';
+---
+
+<PageSection id="works" title="Мои работы" variant="soft">
+  <ul class="work-categories">
+    {catalog.galleryCategories.map(({ name }) => <li>{name}</li>)}
+  </ul>
+</PageSection>
