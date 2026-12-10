@@ -16,6 +16,14 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+.env.*
+!.env.example
+*.key
+*.pem
+
+# private reference material (existing handoff files remain tracked)
+/references/
+/handoff-v07/
 
 # macOS-specific files
 .DS_Store
