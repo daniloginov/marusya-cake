@@ -1,17 +1,18 @@
 ---
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import PhotoPreview from './PhotoPreview.astro';
+import type { Photo } from '../data/photos';
 
 interface Props {
   title: string;
-  photo?: { src: ImageMetadata; alt: string } | undefined;
+  photo?: Photo;
+  sizes?: string;
 }
 
-const { title, photo } = Astro.props;
+const { title, photo, sizes = '(min-width: 64rem) 25rem, (min-width: 40rem) 45vw, 91vw' } = Astro.props;
 ---
 
 <li class="catalog-card">
-  {photo && <Image src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />}
+  {photo && <PhotoPreview {photo} {sizes} />}
   <div class="catalog-card__body">
     <h3>{title}</h3>
     <slot />
@@ -27,6 +28,13 @@ const { title, photo } = Astro.props;
     background: var(--color-paper);
   }
 
+  .catalog-card :global(.photo-preview) {
+    inline-size: calc(100% - 2 * var(--space-sm));
+    margin-block-start: var(--space-sm);
+    overflow: hidden;
+    border-radius: var(--space-xs);
+  }
+
   .catalog-card__body {
     display: grid;
     align-content: start;
@@ -40,11 +48,5 @@ const { title, photo } = Astro.props;
     font-size: clamp(1.3rem, 2vw, 1.625rem);
     line-height: 1.18;
     overflow-wrap: anywhere;
-  }
-
-  img {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
   }
 </style>

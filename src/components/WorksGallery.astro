@@ -1,10 +1,12 @@
 ---
+import PhotoCarousel from './PhotoCarousel.astro';
+import { workPhotos } from '../data/photos';
 import PageSection from './PageSection.astro';
 import { catalog } from '../data/catalog.ts';
 ---
 
 <PageSection id="works" title="Мои работы" variant="soft">
-  <ul class="work-categories">
-    {catalog.galleryCategories.map(({ name }) => <li>{name}</li>)}
-  </ul>
+  {catalog.galleryCategories.map(({ id, name }) => (
+    <PhotoCarousel {id} title={name} photos={workPhotos[id]} />
+  ))}
 </PageSection>

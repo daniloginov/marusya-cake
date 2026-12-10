@@ -1,0 +1,130 @@
+---
+import PhotoPreview from './PhotoPreview.astro';
+import type { Photo } from '../data/photos';
+
+interface Props {
+  id: string;
+  title: string;
+  photos: readonly Photo[];
+}
+
+const { id, title, photos } = Astro.props;
+const trackId = `works-${id}`;
+---
+
+<section class="carousel" aria-labelledby={`${trackId}-title`}>
+  <div class="carousel__heading">
+    <h3 id={`${trackId}-title`} class="catalog-subtitle">{title}</h3>
+    <div class="carousel__controls" hidden>
+      <button type="button" aria-controls={trackId} aria-label={`Предыдущие фото — ${title}`}>←</button>
+      <button type="button" aria-controls={trackId} aria-label={`Следующие фото — ${title}`}>→</button>
+    </div>
+  </div>
+  <ul id={trackId} class="carousel__track" role="list">
+    {photos.map(photo => (
+      <li>
+        <PhotoPreview {photo} sizes="(min-width: 84rem) 19rem, (min-width: 64rem) 23vw, (min-width: 48rem) 30vw, 46vw" />
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  for (const gallery of document.querySelectorAll('.carousel')) {
+    const track = gallery.querySelector<HTMLElement>('.carousel__track')!;
+    const controls = gallery.querySelector<HTMLElement>('.carousel__controls')!;
+    const [prev, next] = controls.querySelectorAll('button');
+    const links = Array.from(track.querySelectorAll('a'));
+    const update = () => {
+      const end = track.scrollWidth - track.clientWidth;
+      controls.hidden = end <= 1;
+      prev.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
+      next.setAttribute('aria-disabled', String(track.scrollLeft >= end - 1));
+    };
+    const step = (direction: number) => {
+      const distance = links[1].offsetLeft - links[0].offsetLeft;
+      track.scrollBy({ left: direction * distance });
+    };
+    if (links.length < 2) continue;
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    track.addEventListener('keydown', event => {
+      const index = links.indexOf(event.target as HTMLAnchorElement);
+      if (index < 0) return;
+      const targets: Record<string, number> = {
+        ArrowLeft: index - 1,
+        ArrowRight: index + 1,
+        Home: 0,
+        End: links.length - 1,
+      };
+      if (!Object.hasOwn(targets, event.key)) return;
+      event.preventDefault();
+      links[targets[event.key]]?.focus();
+    });
+  }
+</script>
+
+<style>
+  .carousel {
+    min-inline-size: 0;
+    --preview-ratio: 1;
+  }
+
+  .carousel__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-block-end: var(--space-xs);
+  }
+
+  .carousel__controls:not([hidden]) {
+    display: flex;
+    gap: var(--space-xs);
+  }
+
+  button {
+    min-inline-size: var(--tap-target);
+    min-block-size: var(--tap-target);
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    color: var(--color-brand);
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+
+  button[aria-disabled='true'] {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .carousel__track {
+    --columns: 2;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% + var(--space-sm)) / var(--columns) - var(--space-sm));
+    gap: var(--space-sm);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-rose) var(--color-paper);
+  }
+
+  li {
+    min-inline-size: 0;
+    scroll-snap-align: start;
+    overflow: hidden;
+    border-radius: var(--space-sm);
+  }
+
+  @media (min-width: 48rem) {
+    .carousel__track { --columns: 3; }
+  }
+
+  @media (min-width: 64rem) {
+    .carousel__track { --columns: 4; }
+  }
+</style>

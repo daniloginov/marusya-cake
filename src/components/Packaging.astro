@@ -15,10 +15,10 @@ const productNames = new Map(catalog.products.map(({ id, name }) => [id, name]))
 
 <PageSection id="packaging" title="Упаковка" variant="compact">
   <ul class="catalog-grid catalog-grid--pair" role="list">
-    <CatalogCard title={classic.name} photo={photos?.classic}>
+    <CatalogCard title={classic.name} photo={photos?.classic} sizes="(min-width: 40rem) 34rem, 91vw">
       {classic.included && <p>Входит в стоимость.</p>}
     </CatalogCard>
-    <CatalogCard title={premium.name} photo={photos?.premium}>
+    <CatalogCard title={premium.name} photo={photos?.premium} sizes="(min-width: 40rem) 34rem, 91vw">
       <dl class="catalog-rates">
         {premium.surcharges.map(({ productId, price }) => (
           <div>
@@ -39,6 +39,12 @@ const productNames = new Map(catalog.products.map(({ id, name }) => [id, name]))
 </PageSection>
 
 <style>
+  .catalog-grid--pair {
+    --preview-max-width: 28rem;
+    --preview-ratio: 1;
+    --preview-fit: contain;
+  }
+
   .bento-kit {
     display: grid;
     gap: var(--space-xs);

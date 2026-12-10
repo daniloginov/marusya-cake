@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import type { Photo } from '../data/photos';
+
+interface Props {
+  photo: Photo;
+  sizes: string;
+}
+
+const { photo: { src, alt }, sizes } = Astro.props;
+const maxWidth = Math.min(800, src.width);
+const widths = [...[180, 280, 400, 560].filter(width => width < maxWidth), maxWidth];
+---
+
+<a
+  class="photo-preview"
+  href={src.src}
+  data-enlarge
+  aria-haspopup="dialog"
+  aria-label={`Увеличить фото: ${alt}`}
+  style={{ '--photo-width': `${src.width}px` }}
+>
+  <Image {src} {alt} {widths} {sizes} width={maxWidth} format="webp" loading="lazy" decoding="async" />
+</a>
+
+<style>
+  .photo-preview {
+    display: block;
+    max-inline-size: min(var(--photo-width), var(--preview-max-width, 100%));
+    margin-inline: auto;
+    cursor: zoom-in;
+  }
+
+  .photo-preview:focus-visible {
+    outline-color: var(--color-brand);
+    outline-offset: -3px;
+  }
+
+  img {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: var(--preview-ratio, auto);
+    block-size: auto;
+    object-fit: var(--preview-fit, cover);
+  }
+</style>

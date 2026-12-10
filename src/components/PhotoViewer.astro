@@ -1,0 +1,71 @@
+<dialog class="photo-viewer" aria-label="Увеличенная фотография">
+  <form method="dialog">
+    <button class="photo-viewer__close" type="submit">Закрыть</button>
+  </form>
+  <div class="photo-viewer__image"></div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.photo-viewer');
+  const frame = dialog?.querySelector('.photo-viewer__image');
+  if (dialog && frame) {
+    let trigger: HTMLAnchorElement | undefined;
+
+    document.addEventListener('click', event => {
+      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[data-enlarge]');
+      if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+      event.preventDefault();
+      trigger = link;
+      const image = new Image();
+      image.alt = link.querySelector('img')?.alt ?? '';
+      image.src = link.href;
+      frame.replaceChildren(image);
+      dialog.showModal();
+    });
+
+    dialog.addEventListener('close', () => {
+      frame.replaceChildren();
+      trigger?.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .photo-viewer {
+    position: fixed;
+    margin: auto;
+    padding: var(--space-sm);
+    max-inline-size: calc(100vw - 1.5rem);
+    max-block-size: calc(100dvh - 1.5rem);
+    border-radius: var(--space-sm);
+    background: var(--color-milk);
+    color: var(--color-brand);
+  }
+
+  .photo-viewer::backdrop {
+    background: rgb(30 12 16 / 85%);
+  }
+
+  form {
+    display: flex;
+    justify-content: flex-end;
+    margin-block-end: var(--space-xs);
+  }
+
+  .photo-viewer__close {
+    min-block-size: var(--tap-target);
+    padding-inline: var(--space-sm);
+    border: 1px solid var(--color-brand);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+  }
+
+  .photo-viewer__image :global(img) {
+    display: block;
+    margin: auto;
+    max-inline-size: min(80rem, 100%);
+    max-block-size: calc(100dvh - 8rem);
+    object-fit: contain;
+  }
+</style>

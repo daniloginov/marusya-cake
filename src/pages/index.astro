@@ -10,6 +10,8 @@ import Packaging from '../components/Packaging.astro';
 import PriceList from '../components/PriceList.astro';
 import FAQ from '../components/FAQ.astro';
 import Footer from '../components/Footer.astro';
+import PhotoViewer from '../components/PhotoViewer.astro';
+import { fillingPhotos, packagingPhotos, heroPhoto } from '../data/photos';
 import { catalog } from '../data/catalog.ts';
 
 const { siteName } = catalog.branding;
@@ -21,14 +23,15 @@ const description = 'Авторская кондитерская в Уфе';
   description={`${siteName} — ${description}.`}
 >
   <Header slot="header" />
-  <Hero description={description} />
+  <Hero description={description} photo={heroPhoto} />
   <ContactButtons label="Сделать заказ в кондитерской" />
   <About />
   <WorksGallery />
-  <Fillings />
-  <Packaging />
+  <Fillings photos={fillingPhotos} />
+  <Packaging photos={packagingPhotos} />
   <PriceList />
   <ContactButtons label="Сделать заказ после просмотра прайса" tone="dark" />
   <FAQ />
+  <PhotoViewer />
   <Footer slot="footer" />
 </BaseLayout>

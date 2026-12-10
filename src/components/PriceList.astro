@@ -11,7 +11,7 @@ interface Props {
 
 const { photos } = Astro.props;
 const { products, decor } = catalog;
-const numberFormat = new Intl.NumberFormat('ru', { useGrouping: false });
+const numberFormat = new Intl.NumberFormat('ru', { useGrouping: true });
 const listFormat = new Intl.ListFormat('ru');
 const pluralRules = new Intl.PluralRules('ru');
 const range = (values: Range, scale = 1) =>
@@ -43,7 +43,7 @@ function productFacts(product: Catalog['products'][number]): string[] {
 function productPrice(price: AmountPrice<'cake' | 'kg' | 'piece'>): string {
   const prefix = price.method === 'from' ? 'от ' : '';
   const unit = { cake: '', kg: '/кг', piece: '/шт.' }[price.unit];
-  return `${prefix}${price.amountRub} ₽${unit}`;
+  return `${prefix}${numberFormat.format(price.amountRub)} ₽${unit}`;
 }
 ---
 
@@ -54,7 +54,7 @@ function productPrice(price: AmountPrice<'cake' | 'kg' | 'piece'>): string {
         {product.id === 'chocolates' ? (
           <ul class="product-prices" role="list">
             {product.sets.map(({ quantity, price }) => (
-              <li class="product-price">{price.amountRub} ₽ за {quantity} шт.</li>
+              <li class="product-price">{numberFormat.format(price.amountRub)} ₽ за {quantity} шт.</li>
             ))}
           </ul>
         ) : (
@@ -85,7 +85,7 @@ function productPrice(price: AmountPrice<'cake' | 'kg' | 'piece'>): string {
           <dd class:list={[{ 'receipt-price': price.method === 'receipt' }]}>
             {price.method === 'receipt'
               ? note
-              : `${price.method === 'from' ? 'от ' : '+'}${price.amountRub} ₽`}
+              : `${price.method === 'from' ? 'от ' : '+'}${numberFormat.format(price.amountRub)} ₽`}
           </dd>
         </div>
       ))}
