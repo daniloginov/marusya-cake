@@ -1,0 +1,334 @@
+{
+  "currency": "RUB",
+  "sourceDate": "2026-12-10",
+  "products": [
+    {
+      "id": "bento",
+      "name": "Бенто стандарт",
+      "price": 1800,
+      "priceType": "fixed",
+      "priceUnit": "cake",
+      "weightGrams": [
+        550,
+        600
+      ],
+      "diameterCm": [
+        10,
+        11
+      ],
+      "servings": [
+        2,
+        3
+      ],
+      "source": "bento.webp"
+    },
+    {
+      "id": "bento-maxi",
+      "name": "Бенто-макси",
+      "price": 2900,
+      "priceType": "fixed",
+      "priceUnit": "cake",
+      "weightGrams": [
+        1200,
+        1300
+      ],
+      "diameterCm": [
+        14,
+        15
+      ],
+      "servings": [
+        6,
+        7
+      ],
+      "source": "bento.webp"
+    },
+    {
+      "id": "large-cake",
+      "name": "Торты от 2 кг",
+      "price": 2600,
+      "priceType": "from",
+      "priceUnit": "kg",
+      "minWeightGrams": 2000,
+      "portionGrams": [
+        170,
+        200
+      ],
+      "source": "large-cakes.webp",
+      "note": "Минимум 2 кг — ранее согласованная категория; на карточке цена за кг."
+    },
+    {
+      "id": "kartoshka",
+      "name": "Пирожное «Картошка»",
+      "price": 250,
+      "priceType": "fixed",
+      "priceUnit": "piece",
+      "minQuantity": 4,
+      "weightGrams": 80,
+      "description": "Нежнейшее пирожное, покрытое молочным бельгийским шоколадом.",
+      "source": "individual-desserts.webp"
+    },
+    {
+      "id": "cupcakes",
+      "name": "Капкейки",
+      "price": 270,
+      "priceType": "fixed",
+      "priceUnit": "piece",
+      "minQuantitySameFlavor": 2,
+      "included": [
+        "Цветная посыпка"
+      ],
+      "extraNote": "Оформление ягодами, сахарной печатью оплачивается отдельно.",
+      "source": "individual-desserts.webp"
+    },
+    {
+      "id": "chocolates",
+      "name": "Конфеты из бельгийского шоколада",
+      "price": 800,
+      "priceType": "fixed",
+      "priceUnit": "set",
+      "minQuantity": 9,
+      "setQuantity": 9,
+      "displayPrice": "800 ₽ за 9 шт.",
+      "note": "Цена за 9 шт.; стоимость иных количеств не согласована.",
+      "source": "Уточнение заказчика v0.5"
+    }
+  ],
+  "bentoIncludedDecor": [
+    "Короткая надпись",
+    "Сердечки кремом"
+  ],
+  "bentoExtras": [
+    {
+      "name": "Простой контурный рисунок / цветной фон / длинная надпись",
+      "price": 100,
+      "priceType": "fixed"
+    },
+    {
+      "name": "Сложные рисунки / рисунки от 3 цветов",
+      "price": 200,
+      "priceType": "fixed"
+    },
+    {
+      "name": "Сахарная печать",
+      "price": 350,
+      "priceType": "fixed"
+    },
+    {
+      "name": "Оформление кремом в стиле Ламбет",
+      "price": 300,
+      "priceType": "fixed"
+    },
+    {
+      "name": "Шоколадные фигурки",
+      "price": 250,
+      "priceType": "from"
+    },
+    {
+      "name": "Ягоды",
+      "price": null,
+      "priceType": "receipt",
+      "note": "По чеку на момент покупки"
+    }
+  ],
+  "largeCakeDecor": {
+    "items": [
+      "Ягоды",
+      "Сахарная печать",
+      "Пряники",
+      "Фигурки",
+      "Леденцы"
+    ],
+    "rule": "Оплачивается отдельно и рассчитывается индивидуально."
+  },
+  "packaging": {
+    "includedItems": [
+      "Свечка",
+      "Открытка",
+      "Конфетти",
+      "Пакет",
+      "Упаковка с бантом",
+      "Ложечка"
+    ],
+    "options": [
+      {
+        "name": "Классическая коробка",
+        "extraPrice": 0,
+        "note": "Входит в стоимость"
+      },
+      {
+        "name": "Премиум прозрачная коробка",
+        "extraPrices": {
+          "bento": 250,
+          "bento-maxi": 300
+        }
+      }
+    ]
+  },
+  "fillings": [
+    {
+      "id": "snickers",
+      "name": "Сникерс",
+      "description": "Шоколадные коржи, кремчиз, сливочная карамель и солёный арахис.",
+      "source": "fillings-chocolate-vanilla.webp"
+    },
+    {
+      "id": "chocolate-banana-caramel",
+      "name": "Шоколад-банан-карамель",
+      "description": "Шоколадные коржи, кремчиз, бананы в карамели.",
+      "source": "fillings-chocolate-vanilla.webp"
+    },
+    {
+      "id": "vanilla",
+      "name": "Ванильный",
+      "description": "Ванильные коржи, кремчиз, конфи из малины.",
+      "source": "fillings-chocolate-vanilla.webp"
+    },
+    {
+      "id": "cherry-chocolate",
+      "name": "Вишня-шоколад",
+      "description": "Шоколадные коржи, кремчиз, конфи из вишни.",
+      "source": "fillings-cherry-carrot.webp"
+    },
+    {
+      "id": "carrot-cranberry",
+      "name": "Морковный с клюквой",
+      "description": "Пряные морковные коржи, конфи из клюквы, кремчиз.",
+      "source": "fillings-cherry-carrot.webp"
+    },
+    {
+      "id": "carrot",
+      "name": "Морковный",
+      "description": "Пряные морковные коржи, кремчиз, сливочная карамель.",
+      "source": "fillings-cherry-carrot.webp",
+      "note": "Морковка не чувствуется."
+    }
+  ],
+  "delivery": {
+    "pickup": "Уфа, ул. Энтузиастов, 7 (район ТРЦ «Планета»)",
+    "courier": "Доставка курьером оформляется клиентом самостоятельно.",
+    "confectioner": {
+      "minWeightGrams": 3000,
+      "price": 300,
+      "priceType": "from",
+      "priceUnit": "delivery"
+    },
+    "shortPickup": "Уфа, Энтузиастов, 7"
+  },
+  "transport": {
+    "rules": [
+      "Везите торт только на ровной поверхности (поставьте на пол), не на коленях и не на руках.",
+      "Летом направляйте на торт кондиционер, зимой берегите от нагрева печкой.",
+      "После перевозки уберите торт в холодильник."
+    ],
+    "shelfLifeHours": 48,
+    "shelfLifeFrom": "С момента выдачи",
+    "shelfLifeAppliesTo": [
+      "bento",
+      "bento-maxi",
+      "large-cake"
+    ]
+  },
+  "branding": {
+    "name": "Marusya",
+    "subtitle": "CAKE",
+    "tagline": "Для самых сладких моментов",
+    "logoFont": "Bickham Script Pro",
+    "brandColor": "#470410",
+    "milkColor": "#FFF9F2",
+    "milkColorStatus": "working shade from supplied logo",
+    "logoLight": "/images/brand/logo-light.svg",
+    "logoDark": "/images/brand/logo-dark.svg"
+  },
+  "version": "0.7",
+  "orderPolicy": {
+    "prepaymentPercent": 50,
+    "cancellationOrRescheduleMinDaysBeforePickup": 3,
+    "paymentText": "Предоплата составляет 50% от стоимости заказа.",
+    "cancellationText": "Отменить заказ или изменить дату его получения можно не менее чем за 3 дня до выдачи заказа.",
+    "publishOrderLeadTime": false,
+    "refundTerms": null,
+    "allergyNotice": "Если у вас имеется пищевая аллергия, пожалуйста, предупредите об этом при оформлении заказа."
+  },
+  "about": {
+    "text": "Я Маргарита, кондитер со стажем работы более 5 лет. Создаю десерты, в которые влюбляются! Работаю исключительно с натуральными и качественными ингредиентами.",
+    "photoStatus": "pending"
+  },
+  "contacts": [
+    {
+      "id": "telegram",
+      "label": "Написать в Telegram",
+      "url": "https://t.me/margosharf"
+    },
+    {
+      "id": "max",
+      "label": "Написать в MAX",
+      "url": "https://max.ru/u/f9LHodD0cOKNRYqxvZU8iwl8J29x-oT3w-0IiXum37jA45aKtvSjyV1MN70"
+    },
+    {
+      "id": "whatsapp",
+      "label": "Написать в WhatsApp",
+      "url": "https://wa.me/79191478398?s=p"
+    }
+  ],
+  "mediaStatus": {
+    "fillings": "pending",
+    "works": "pending",
+    "aboutPortrait": "pending",
+    "logo": "provided"
+  },
+  "presentationRules": {
+    "showSeparateBerryFootnote": false,
+    "showBerryPriceRow": true
+  },
+  "storage": {
+    "rules": [
+      {
+        "productIds": [
+          "bento",
+          "bento-maxi",
+          "large-cake",
+          "cupcakes",
+          "kartoshka"
+        ],
+        "temperatureC": {
+          "min": 2,
+          "max": 6
+        },
+        "text": "Торты, капкейки и пирожные «Картошка»: хранить при температуре от +2 до +6 °C."
+      },
+      {
+        "productIds": [
+          "chocolates"
+        ],
+        "temperatureC": {
+          "min": 15,
+          "max": 20
+        },
+        "dryPlace": true,
+        "text": "Конфеты из бельгийского шоколада: хранить в сухом месте при температуре от +15 до +20 °C."
+      }
+    ]
+  },
+  "galleryCategories": [
+    {
+      "id": "bento",
+      "name": "Бенто-торты",
+      "mediaStatus": "pending"
+    },
+    {
+      "id": "bento-maxi",
+      "name": "Бенто-макси",
+      "mediaStatus": "pending"
+    },
+    {
+      "id": "large-cakes",
+      "name": "Торты от 2 кг",
+      "mediaStatus": "pending"
+    },
+    {
+      "id": "individual-desserts",
+      "name": "Штучные десерты",
+      "mediaStatus": "pending"
+    }
+  ]
+}

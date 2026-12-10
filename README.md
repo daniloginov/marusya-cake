@@ -1,46 +1,23 @@
-# Astro Starter Kit: Basics
+# Marusya Cake
 
-```sh
-npm create astro@latest -- --template basics
-```
+Статический одностраничный сайт авторской кондитерской Маргариты в Уфе. Репозиторий содержит базовый Astro-проект. Состав будущей страницы и согласованные условия заказа описаны в документации v0.7 от 10.12.2026.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Локальная работа
 
-## 🚀 Project Structure
+В существующем окружении используются Node.js 24 LTS и npm. Команды запускаются из корня проекта.
 
-Inside of your Astro project, you'll see the following folders and files:
+- `npm run dev` запускает локальный сервер разработки.
+- `npm run build` собирает сайт в `dist/`.
+- `npm run preview` открывает локальный предпросмотр после сборки.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+В текущем `package.json` скрипт `check` отсутствует. Проверка типов и подтверждение сборки входят в MC-001.
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Где найти документацию
 
-## 🧞 Commands
+- Правила работы и порядок приёмки — [AGENTS.md](AGENTS.md).
+- Ассортимент и условия — [бизнес-требования](docs/BUSINESS_REQUIREMENTS.md) и [каталог](docs/PRODUCT_CATALOG.md).
+- Страница и её взаимодействия — [функциональные требования](docs/FUNCTIONAL_REQUIREMENTS.md) и [дизайн-система](docs/DESIGN_SYSTEM.md).
+- Технические решения и качество — [архитектура](docs/ARCHITECTURE.md) и [нефункциональные требования](docs/NON_FUNCTIONAL_REQUIREMENTS.md).
+- Очерёдность работ, материалы заказчика и подготовка публикации — [backlog](docs/BACKLOG.md), [открытые вопросы](docs/INTERVIEW.md) и [релизный чек-лист](docs/RELEASE_CHECKLIST.md).
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Исходный пакет заказчика находится в `handoff-v07/`. Он предназначен для внутренней работы. Ближайшая задача после приёмки документации — аудит существующего проекта по [MC-001](docs/tasks/MC-001.md).
