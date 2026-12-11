@@ -1,0 +1,241 @@
+---
+import { catalog } from '../data/catalog.ts';
+import { formatRange, formatRub, listLowercase } from '../data/catalog-format.ts';
+import type { BentoKitItemId } from '../data/catalog.types.ts';
+
+const { bento } = catalog.decor;
+const formats = catalog.products.filter(product => 'shortName' in product);
+const cakeArt = {
+  'bento': {
+    top: { cy: 44, rx: 49, ry: 13 },
+    body: 'M41 44v42c0 8 22 15 49 15s49-7 49-15V44',
+    icing: 'M41 59c7 0 5 11 14 12 8 1 12-6 20-4 8 2 11 10 20 9 8-1 10-9 19-9 7 0 11 8 18 4 4-2 7-8 7-13',
+    candles: [[68, 29], [88, 22], [108, 29]],
+  },
+  'bento-maxi': {
+    top: { cy: 39, rx: 62, ry: 15 },
+    body: 'M28 39v47c0 9 28 17 62 17s62-8 62-17V39',
+    icing: 'M28 57c9 0 8 12 16 13 9 2 14-7 24-5 11 2 16 12 28 11 10-1 14-12 24-11 9 1 14 9 22 6 6-2 10-9 10-14',
+    candles: [[51, 18], [72, 26], [88, 11], [104, 26], [125, 18]],
+  },
+};
+const kitIcons: Record<BentoKitItemId, string> = {
+  candle: 'M21 18h6v24h-6zM21 26l6-5m-6 13 6-5m-6 13 6-5m-3-19v-3c-6-1-3-7 0-11 3 4 6 10 0 11',
+  card: 'M6 12h36v25H6zM6 13l18 14 18-14',
+  confetti: 'M23 4h.1M35 8h.1M16 11h.1M6 14h.1M27 13h.1M42 17h.1M12 20h.1M21 23h.1M33 22h.1M5 29h.1M15 31h.1M26 31h.1M38 29h.1M20 40h.1M30 41h.1M42 38h.1',
+  bag: 'M11 15h26l3 27H8zM17 19V12a7 7 0 0 1 14 0v7',
+  'gift-box': 'M7 22h34v19H7zM5 15h38v7H5zM21 15h6v26h-6zM24 15C10 16 6 6 13 5c5-1 10 6 11 10Zm0 0C38 16 42 6 35 5c-5-1-10 6-11 10ZM21 16l-7 11m13-11 7 11',
+  spoon: 'M33 22c-2 0-4 2-5 4L17 42a2.5 2.5 0 0 1-4-3l12-15c2-2 3-4 3-6-1-4 4-11 8-13 5-3 9 0 7 5-1 5-6 11-10 12Z',
+};
+const pluralRules = new Intl.PluralRules('ru');
+---
+
+<article class="bento-price" aria-labelledby="bento-price-title">
+  <div class="bento-price__frame">
+    <h3 id="bento-price-title">Бенто-торты</h3>
+    <div class="bento-price__formats">
+      {formats.map(({ id, shortName, diameterCm, weightGrams, servings, price }) => {
+        const { top, body, icing, candles } = cakeArt[id];
+        const weight = weightGrams[0] >= 1000 ? `${formatRange(weightGrams, 1000)} кг` : `${formatRange(weightGrams)} г`;
+        const people = pluralRules.select(servings[1]) === 'few' ? 'человека' : 'человек';
+        return (
+          <div class="bento-price__format">
+            <h4>{shortName}</h4>
+            <svg class="bento-price__cake" viewBox="0 0 180 112" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true">
+              <ellipse cx="90" {...top} />
+              <path d={body} />
+              <path d={icing} />
+              {candles.map(([x, y]) => (
+                <rect {x} {y} width="4" height="20" rx="1.5" fill="var(--color-brand)" />
+              ))}
+            </svg>
+            <p><span aria-hidden="true">⌀ </span><span class="sr-only">Диаметр </span>{formatRange(diameterCm)} см</p>
+            <p>{weight}</p>
+            <p>{formatRange(servings)} {people}</p>
+            <p class="bento-price__amount">{formatRub(price.amountRub)}</p>
+          </div>
+        );
+      })}
+    </div>
+    <p class="bento-price__included">В стоимость входят {listLowercase(bento.included)}.</p>
+
+    <div class="bento-price__decor">
+      <h4>Дополнительное оформление</h4>
+      <dl>
+        {bento.extras.map(({ name, price, note }) => (
+          <div>
+            <dt>{name}</dt>
+            <dd>{price.method === 'receipt' ? note : `${price.method === 'from' ? 'от ' : '+'}${formatRub(price.amountRub)}`}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="bento-price__kit">
+      <h4>В комплекте бенто</h4>
+      <ul role="list">
+        {catalog.packaging.bentoKit.items.map(({ id, name }) => (
+          <li>
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d={kitIcons[id]} stroke-width={id === 'confetti' ? 2.8 : undefined} />
+            </svg>
+            {name}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</article>
+
+<style>
+  .bento-price {
+    --bento-inset: clamp(0.75rem, 3.2vw, 2.5rem);
+    --bento-line: color-mix(in srgb, currentColor 48%, transparent);
+    justify-self: center;
+    inline-size: min(100%, 58rem);
+    padding: clamp(1.7rem, 4vw, 3.6rem) var(--bento-inset) var(--bento-inset);
+    background: var(--color-brand);
+    color: var(--color-milk);
+  }
+
+  .bento-price__frame,
+  .bento-price__kit {
+    display: grid;
+    border: 1px solid var(--bento-line);
+    border-radius: clamp(0.75rem, 2.2vw, 1.5rem);
+  }
+
+  .bento-price__frame {
+    gap: clamp(0.875rem, 2.2vw, 1.75rem);
+    padding: 0 var(--bento-inset) var(--bento-inset);
+  }
+
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-style: normal;
+    line-height: 1.08;
+    text-align: center;
+  }
+
+  h3 {
+    justify-self: center;
+    margin-block-start: -0.58em;
+    padding-inline: 0.3em;
+    background: var(--color-brand);
+    font-size: clamp(1.7rem, 4.2vw, 3.1rem);
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+  }
+
+  h4 {
+    font-size: clamp(1.25rem, 2.9vw, 2rem);
+  }
+
+  .bento-price__formats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.375rem, 3vw, 2rem);
+  }
+
+  .bento-price__format {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    font-size: clamp(0.875rem, 1.75vw, 1.2rem);
+    line-height: 1.45;
+  }
+
+  .bento-price__format h4 {
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+  }
+
+  .bento-price__cake {
+    inline-size: min(100%, 14rem);
+    margin-block: 0.15rem 0.4rem;
+  }
+
+  .bento-price__amount {
+    margin-block-start: 0.5rem;
+    padding: 0.15em 0.85em;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-pill);
+    font-size: clamp(1.15rem, 2.6vw, 1.75rem);
+    line-height: 1.35;
+  }
+
+  .bento-price__included {
+    text-align: center;
+    font-size: var(--text-small);
+    text-wrap: balance;
+  }
+
+  .bento-price__decor {
+    display: grid;
+    gap: 0.55rem;
+    padding-block-start: clamp(0.75rem, 2vw, 1.25rem);
+    border-block-start: 1px solid var(--bento-line);
+  }
+
+  .bento-price__decor dl {
+    font-size: clamp(0.8125rem, 1.5vw, 1rem);
+    line-height: 1.45;
+  }
+
+  .bento-price__decor dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(35%);
+    gap: 0.625rem;
+    padding-block: 0.35rem;
+  }
+
+  .bento-price__decor dd {
+    text-align: end;
+  }
+
+  .bento-price__kit {
+    margin-block-start: 0.65rem;
+    padding: 0 0.2rem 0.65rem;
+  }
+
+  .bento-price__kit h4 {
+    justify-self: center;
+    margin-block-start: -0.57em;
+    padding-inline: 0.4em;
+    background: var(--color-brand);
+  }
+
+  .bento-price__kit ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0.65rem;
+    margin-block-start: 0.65rem;
+  }
+
+  .bento-price__kit li {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 0.25rem;
+    padding-inline: 0.15rem;
+    border-inline-end: 1px solid var(--bento-line);
+    text-align: center;
+    font-size: clamp(0.75rem, 1.3vw, 0.9rem);
+    line-height: 1.3;
+  }
+
+  .bento-price__kit svg {
+    inline-size: clamp(1.7rem, 4vw, 2.8rem);
+  }
+
+  @media (width < 768px) {
+    .bento-price__kit li:nth-child(3n) { border-inline-end: 0; }
+  }
+
+  @media (min-width: 768px) {
+    .bento-price__kit ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .bento-price__kit li:last-child { border-inline-end: 0; }
+  }
+</style>

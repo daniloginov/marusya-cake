@@ -1,5 +1,150 @@
 ---
 import PageSection from './PageSection.astro';
+import { catalog } from '../data/catalog.ts';
+import { formatRub } from '../data/catalog-format.ts';
+import type { ProductId } from '../data/catalog.types.ts';
+
+const { orderPolicy, delivery, transport, storage } = catalog;
+const { prepaymentPercent, cancellationOrRescheduleMinDaysBeforePickup, allergyNotice } = orderPolicy;
+const { minWeightGrams, price } = delivery.confectioner;
+const temperatureFormat = new Intl.NumberFormat('ru', { signDisplay: 'always' });
+const listFormat = new Intl.ListFormat('ru');
+const storageNames: Record<ProductId, string> = {
+  bento: 'торты',
+  'bento-maxi': 'торты',
+  'large-cake': 'торты',
+  cupcakes: 'капкейки',
+  kartoshka: 'пирожные «Картошка»',
+  chocolates: 'конфеты',
+};
+const productGroup = (ids: readonly ProductId[]) =>
+  listFormat.format([...new Set(ids.map(id => storageNames[id]))]);
+
+const topics = [
+  { title: 'Оплата', lines: [`Предоплата составляет ${prepaymentPercent}% от стоимости заказа.`] },
+  {
+    title: 'Отмена и изменение заказа',
+    lines: [`Отменить заказ или изменить дату получения можно не менее чем за ${cancellationOrRescheduleMinDaysBeforePickup} дня до выдачи заказа.`],
+  },
+  {
+    title: 'Доставка и самовывоз',
+    lines: [delivery.courier, `Доставка кондитером тортов от ${minWeightGrams / 1000} кг — от ${formatRub(price.amountRub)}.`],
+    pickup: true,
+  },
+  { title: 'Перевозка торта', rules: transport.rules },
+  {
+    title: 'Хранение десертов',
+    lines: [
+      ...storage.temperatures.map(({ productIds, temperatureC, dryPlace }) => {
+        const temperature = temperatureC.map(value => temperatureFormat.format(value)).join('…');
+        return `Температура хранения (${productGroup(productIds)}) — ${temperature} °C${dryPlace ? ', в сухом месте' : ''}.`;
+      }),
+      ...storage.shelfLives.map(({ productIds, duration, unit, startsAt }) => {
+        const formattedDuration = new Intl.NumberFormat('ru', {
+          style: 'unit',
+          unitDisplay: 'long',
+          unit: unit === 'hours' ? 'hour' : 'day',
+        }).format(duration);
+        return `Срок годности (${productGroup(productIds)}) — ${formattedDuration}${startsAt === 'pickup' ? ' с момента выдачи' : ''}.`;
+      }),
+    ],
+  },
+  { title: 'Пищевая аллергия', lines: [allergyNotice] },
+];
 ---
 
-<PageSection id="faq-title" title="Условия заказа" variant="compact" />
+<PageSection id="faq-title" title="Условия заказа" variant="compact">
+  <div class="faq">
+    {topics.map(({ title, lines, pickup, rules }) => (
+      <details>
+        <summary>{title}<span class="faq__marker" aria-hidden="true"></span></summary>
+        <div class="faq__answer">
+          {pickup && <p><a href="#pickup">Адрес самовывоза</a></p>}
+          {lines?.map(line => <p>{line}</p>)}
+          {rules && <ul>{rules.map(rule => <li>{rule}</li>)}</ul>}
+        </div>
+      </details>
+    ))}
+  </div>
+</PageSection>
+
+<style>
+  .faq {
+    display: grid;
+    gap: 0.625rem;
+    max-inline-size: 58rem;
+  }
+
+  details {
+    border: 1px solid var(--color-line);
+    border-radius: var(--space-sm);
+    background: var(--color-paper);
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    min-block-size: var(--tap-target);
+    padding: 0.65rem clamp(0.875rem, 2vw, 1.5rem);
+    border-radius: inherit;
+    color: var(--color-brand);
+    font-weight: 650;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    background: var(--color-blush);
+  }
+
+  .faq__marker {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .faq__marker::before,
+  .faq__marker::after {
+    content: '';
+    grid-area: 1 / 1;
+    inline-size: 0.75rem;
+    block-size: 1px;
+    background: currentColor;
+  }
+
+  .faq__marker::after {
+    rotate: 90deg;
+  }
+
+  details[open] .faq__marker::after {
+    display: none;
+  }
+
+  .faq__answer {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.15rem clamp(0.875rem, 2vw, 1.5rem) 0.875rem;
+    color: var(--color-muted);
+  }
+
+  .faq__answer a {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .faq__answer ul {
+    display: grid;
+    gap: 0.25rem;
+    padding-inline-start: 1.2em;
+    list-style: disc;
+  }
+</style>

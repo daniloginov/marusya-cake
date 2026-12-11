@@ -19,6 +19,13 @@ test('контакты, начинки и текст о Маргарите со�
   assert.equal(catalog.about.text, snapshot.about.text);
 });
 
+test('Instagram хранится отдельно от трёх ссылок для заказа', () => {
+  assert.deepEqual(catalog.instagram, {
+    label: '@marusya.cakess',
+    url: 'https://www.instagram.com/marusya.cakess?hvrq=cHV0Z2ZmM3lqdzI=',
+  });
+});
+
 test('прайс, декор, упаковка и категории сохраняют согласованные значения', () => {
   const { products, decor, packaging, galleryCategories } = catalog;
   assert.deepEqual(products.map(({ id, name }) => ({ id, name })),
@@ -26,8 +33,10 @@ test('прайс, декор, упаковка и категории сохра�
   for (const product of products.filter(({ id }) => id !== 'chocolates')) {
     const { source, note, price, priceType, priceUnit, ...fields } =
       snapshot.products.find(({ id }) => id === product.id);
+    const displayFields = { 'bento': { shortName: 'Стандарт' }, 'bento-maxi': { shortName: 'Макси' } };
     assert.deepEqual(product, {
       ...fields,
+      ...displayFields[product.id],
       price: { method: priceType, unit: priceUnit, amountRub: price },
     });
   }
@@ -44,7 +53,7 @@ test('прайс, декор, упаковка и категории сохра�
   assert.equal(packaging.premium.name, snapshot.packaging.options[1].name);
   assert.deepEqual(Object.fromEntries(packaging.premium.surcharges.map(({ productId, price }) =>
     [productId, price.amountRub])), snapshot.packaging.options[1].extraPrices);
-  assert.deepEqual(packaging.bentoKit.items, snapshot.packaging.includedItems);
+  assert.deepEqual(packaging.bentoKit.items.map(({ name }) => name), snapshot.packaging.includedItems);
   assert.deepEqual(galleryCategories.map(({ id, name }) => ({ id, name })),
     snapshot.galleryCategories.map(({ id, name }) => ({ id, name })));
   assert.deepEqual(galleryCategories.map(({ sourcePhotoCount }) => sourcePhotoCount), [7, 7, 5, 6]);
@@ -115,6 +124,10 @@ const invalidCases = [
   }, /shelfLives.*missing/],
   ['отсутствующий контакт', data => { data.contacts.pop(); }, /contacts.*Telegram, MAX и WhatsApp/],
   ['ссылка на другой мессенджер', data => { data.contacts[0].url = data.contacts[2].url; }, /contacts\.telegram.*HTTPS/],
+  ['ссылка на другой профиль Instagram', data => { data.instagram.label = '@other'; }, /instagram.*HTTPS/],
+  ['повтор предмета комплектации', data => {
+    data.packaging.bentoKit.items[1].id = data.packaging.bentoKit.items[0].id;
+  }, /bentoKit\.items.*повторяющееся/],
 ];
 
 for (const [name, mutate, message] of invalidCases) {

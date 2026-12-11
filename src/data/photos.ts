@@ -39,20 +39,39 @@ export interface Photo {
 }
 
 const butterflyBento: Photo = { src: bento04, alt: 'Белый бенто с розовыми бабочками в коробке на сиреневом фоне' };
+const berryCake: Photo = { src: largeCakes01, alt: 'Светлый торт с кольцом из клубники и голубики вокруг надписи' };
+const flowerCupcakes: Photo = { src: desserts06, alt: 'Коробка капкейков с розовыми, голубыми и молочными кремовыми цветами' };
+const pinkMaxi: Photo = { src: bentoMaxi02, alt: 'Розовый бенто-макси с кремовыми гирляндами, бантами и цветной посыпкой' };
+const bowBento: Photo = { src: bento03, alt: 'Бенто с кремовыми цветами и белыми бантами' };
+const chocolateBox: Photo = { src: desserts03, alt: 'Девять конфет с ореховым декором в квадратной коробке' };
+const ruffleCake: Photo = { src: largeCakes04, alt: 'Розовый торт с кремовыми оборками, белыми бантами и свечой' };
+const autumnBento: Photo = { src: bento07, alt: 'Бенто с осенними листьями, тыквами и грибами' };
+
+// Порядок фотографий на первом экране, слева направо.
+export const heroCollage: readonly Photo[] = [
+  butterflyBento,
+  berryCake,
+  flowerCupcakes,
+  pinkMaxi,
+  bowBento,
+  chocolateBox,
+  ruffleCake,
+  autumnBento,
+];
 
 export const workPhotos: Readonly<Record<string, readonly Photo[]>> = {
   'bento': [
     { src: bento01, alt: 'Бенто с рисунком синего ушастого персонажа в открытой коробке' },
     { src: bento02, alt: 'Белый бенто с красной маской и чёрной паутиной' },
-    { src: bento03, alt: 'Бенто с кремовыми цветами и белыми бантами' },
+    bowBento,
     butterflyBento,
     { src: bento05, alt: 'Бенто с солнцем, радугой и разноцветной надписью' },
     { src: bento06, alt: 'Розовый бенто с карточным декором' },
-    { src: bento07, alt: 'Бенто с осенними листьями, тыквами и грибами' },
+    autumnBento,
   ],
   'bento-maxi': [
     { src: bentoMaxi01, alt: 'Голубой бенто-макси с фигурными картинками на красной салфетке' },
-    { src: bentoMaxi02, alt: 'Розовый бенто-макси с кремовыми гирляндами, бантами и цветной посыпкой' },
+    pinkMaxi,
     { src: bentoMaxi03, alt: 'Белый бенто-макси с чёрной надписью и красными сердечками' },
     { src: bentoMaxi04, alt: 'Белый бенто-макси с розовой серединой и поздравлением' },
     { src: bentoMaxi05, alt: 'Розовый бенто-макси с надписью и маленькими белыми сердечками' },
@@ -60,19 +79,19 @@ export const workPhotos: Readonly<Record<string, readonly Photo[]>> = {
     { src: bentoMaxi07, alt: 'Кремовый бенто-макси с чёрными бантами и надписью Happy Birthday' },
   ],
   'large-cakes': [
-    { src: largeCakes01, alt: 'Светлый торт с кольцом из клубники и голубики вокруг надписи' },
+    berryCake,
     { src: largeCakes02, alt: 'Торт с фигуркой львёнка и золотистой надписью' },
     { src: largeCakes03, alt: 'Белый торт с золотистой надписью и сердечками' },
-    { src: largeCakes04, alt: 'Розовый торт с кремовыми оборками, белыми бантами и свечой' },
+    ruffleCake,
     { src: largeCakes05, alt: 'Торт с ягодами и надписью на красной кружевной салфетке' },
   ],
   'individual-desserts': [
     { src: desserts01, alt: 'Набор из бенто и капкейков со светлыми кремовыми розетками' },
     { src: desserts02, alt: 'Круглая коробка с десертами в шоколадной глазури' },
-    { src: desserts03, alt: 'Девять конфет с ореховым декором в квадратной коробке' },
+    chocolateBox,
     { src: desserts04, alt: 'Подарочная коробка с бордовой лентой и открыткой' },
     { src: desserts05, alt: 'Шестнадцать конфет в бумажных капсулах с ореховым декором' },
-    { src: desserts06, alt: 'Коробка капкейков с розовыми, голубыми и молочными кремовыми цветами' },
+    flowerCupcakes,
   ],
 };
 
@@ -89,5 +108,3 @@ export const packagingPhotos = {
   'classic': { src: classic, alt: 'Закрытая коробка с бордовым бантом и ложечкой' },
   'premium': { src: premium, alt: 'Торт в прозрачной круглой коробке с бордовой лентой' },
 } satisfies Record<string, Photo>;
-
-export const heroPhoto = butterflyBento;

@@ -7,24 +7,34 @@ interface Props {
 }
 
 const { label, tone = 'light' } = Astro.props;
-const iconVariant = tone === 'dark' ? 'dark' : 'light';
 ---
 
 <section class:list={['contact-band', { 'contact-band--dark': tone === 'dark' }]} aria-label={label}>
   <div class="site-container contact-band__inner">
     <h2 class="contact-band__title">Сделать заказ</h2>
     <ul class="contact-band__links" role="list">
-      {catalog.contacts.map(({ id, label: linkLabel, url }) => {
-        const icon = id === 'telegram' ? id : `${id}-${iconVariant}`;
-        return (
-          <li>
-            <a class="contact-link" href={url}>
-              <img src={`${import.meta.env.BASE_URL}images/messengers/${icon}.svg`} alt="" width="24" height="24" />
-              <span>{linkLabel}</span>
-            </a>
-          </li>
-        );
-      })}
+      {catalog.contacts.map(({ id, label: linkLabel, url }) => (
+        <li>
+          <a class="contact-link" href={url}>
+            <span
+              class="contact-link__icon"
+              style={{ '--messenger-icon': `url("${import.meta.env.BASE_URL}images/messengers/${id}.svg")` }}
+              aria-hidden="true"
+            ></span>
+            <span>{linkLabel}</span>
+          </a>
+        </li>
+      ))}
     </ul>
   </div>
 </section>
+
+<style>
+  .contact-link__icon {
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    background-color: currentColor;
+    mask: var(--messenger-icon) center / contain no-repeat;
+  }
+</style>

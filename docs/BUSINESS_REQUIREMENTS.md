@@ -44,4 +44,6 @@
 - [Написать в MAX](https://max.ru/u/f9LHodD0cOKNRYqxvZU8iwl8J29x-oT3w-0IiXum37jA45aKtvSjyV1MN70)
 - [Написать в WhatsApp](https://wa.me/79191478398?s=p)
 
+В отдельном разделе «Контакты» рядом с адресом самовывоза размещается профиль [@marusya.cakess](https://www.instagram.com/marusya.cakess?hvrq=cHV0Z2ZmM3lqdzI=). Instagram указан для знакомства с кондитерской. Состав каналов заказа сохраняется.
+
 Все нерешённые вопросы и их влияние на задачи собраны в [реестре](INTERVIEW.md).

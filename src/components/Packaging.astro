@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { photos } = Astro.props;
-const { classic, premium, bentoKit } = catalog.packaging;
+const { classic, premium } = catalog.packaging;
 const productNames = new Map(catalog.products.map(({ id, name }) => [id, name]));
 ---
 
@@ -29,13 +29,6 @@ const productNames = new Map(catalog.products.map(({ id, name }) => [id, name]))
       </dl>
     </CatalogCard>
   </ul>
-
-  <div class="bento-kit">
-    <h3 class="catalog-subtitle">В комплекте бенто</h3>
-    <ul class="bento-kit__items">
-      {bentoKit.items.map(item => <li>{item}</li>)}
-    </ul>
-  </div>
 </PageSection>
 
 <style>
@@ -43,19 +36,5 @@ const productNames = new Map(catalog.products.map(({ id, name }) => [id, name]))
     --preview-max-width: 28rem;
     --preview-ratio: 1;
     --preview-fit: contain;
-  }
-
-  .bento-kit {
-    display: grid;
-    gap: var(--space-xs);
-  }
-
-  .bento-kit__items {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-lg);
-    padding-inline-start: 1.25rem;
-    list-style: disc;
-    color: var(--color-muted);
   }
 </style>

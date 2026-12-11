@@ -26,6 +26,7 @@ export type ProductId = 'bento' | 'bento-maxi' | 'large-cake' | 'kartoshka' | 'c
 type Product = { name: string; description?: string } & (
   | {
       id: 'bento' | 'bento-maxi';
+      shortName: string;
       price: AmountPrice<'cake', 'fixed'>;
       weightGrams: Range;
       diameterCm: Range;
@@ -63,6 +64,7 @@ type Product = { name: string; description?: string } & (
 type BentoId = Extract<ProductId, 'bento' | 'bento-maxi'>;
 type ProductScope = readonly [ProductId, ...ProductId[]];
 export type ContactId = 'telegram' | 'max' | 'whatsapp';
+export type BentoKitItemId = 'candle' | 'card' | 'confetti' | 'bag' | 'gift-box' | 'spoon';
 
 export interface Catalog {
   currency: 'RUB';
@@ -89,13 +91,14 @@ export interface Catalog {
       name: string;
       surcharges: readonly { productId: BentoId; price: AmountPrice<'cake', 'fixed'> }[];
     };
-    bentoKit: { items: readonly string[] };
+    bentoKit: { items: readonly { id: BentoKitItemId; name: string }[] };
   };
   galleryCategories: readonly (Identified & {
     productIds: ProductScope;
     sourcePhotoCount: number;
   })[];
   contacts: readonly { id: ContactId; label: string; url: string }[];
+  instagram: { label: string; url: string };
   delivery: {
     pickup: string;
     shortPickup: string;

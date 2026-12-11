@@ -114,6 +114,12 @@ function validateContacts(contacts: Catalog['contacts']): void {
 export function validateCatalog(catalog: Catalog): void {
   validateProducts(catalog.products);
   validateContacts(catalog.contacts);
+  const { label, url } = catalog.instagram;
+  const profile = URL.parse(url);
+  if (!/^@[a-z0-9_.]+$/i.test(label) || profile?.origin !== 'https://www.instagram.com' ||
+      profile.pathname.replace(/\/$/, '') !== `/${label.slice(1)}` || profile.username || profile.password) {
+    fail('instagram', 'ожидается HTTPS-ссылка на профиль с указанным именем');
+  }
 
   const productIds = new Set<string>(catalog.products.map(({ id }) => id));
   function validateReferences(ids: readonly string[], field: string): void {
@@ -138,6 +144,9 @@ export function validateCatalog(catalog: Catalog): void {
   validateUnique(catalog.fillings.map(({ id }) => id), 'fillings');
 
   const { surcharges } = catalog.packaging.premium;
+  const { items } = catalog.packaging.bentoKit;
+  if (items.length !== 6) fail('packaging.bentoKit.items', 'ожидаются шесть предметов');
+  validateUnique(items.map(({ id }) => id), 'packaging.bentoKit.items');
   validateReferences(surcharges.map(({ productId }) => productId), 'packaging.premium.surcharges');
   for (const surcharge of surcharges) {
     validatePrice(surcharge.price, `packaging.premium.surcharges.${surcharge.productId}.price`, 'cake', ['fixed']);

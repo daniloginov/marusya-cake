@@ -6,6 +6,7 @@ export const catalog: Catalog = {
     {
       id: 'bento',
       name: 'Бенто стандарт',
+      shortName: 'Стандарт',
       price: { method: 'fixed', unit: 'cake', amountRub: 1800 },
       weightGrams: [550, 600],
       diameterCm: [10, 11],
@@ -14,6 +15,7 @@ export const catalog: Catalog = {
     {
       id: 'bento-maxi',
       name: 'Бенто-макси',
+      shortName: 'Макси',
       price: { method: 'fixed', unit: 'cake', amountRub: 2900 },
       weightGrams: [1200, 1300],
       diameterCm: [14, 15],
@@ -139,7 +141,14 @@ export const catalog: Catalog = {
       ],
     },
     bentoKit: {
-      items: ['Свечка', 'Открытка', 'Конфетти', 'Пакет', 'Упаковка с бантом', 'Ложечка'],
+      items: [
+        { id: 'candle', name: 'Свечка' },
+        { id: 'card', name: 'Открытка' },
+        { id: 'confetti', name: 'Конфетти' },
+        { id: 'bag', name: 'Пакет' },
+        { id: 'gift-box', name: 'Упаковка с бантом' },
+        { id: 'spoon', name: 'Ложечка' },
+      ],
     },
   },
   galleryCategories: [
@@ -166,6 +175,10 @@ export const catalog: Catalog = {
       url: 'https://wa.me/79191478398?s=p',
     },
   ],
+  instagram: {
+    label: '@marusya.cakess',
+    url: 'https://www.instagram.com/marusya.cakess?hvrq=cHV0Z2ZmM3lqdzI=',
+  },
   delivery: {
     pickup: 'Уфа, ул. Энтузиастов, 7 (район ТРЦ «Планета»)',
     shortPickup: 'Уфа, Энтузиастов, 7',
