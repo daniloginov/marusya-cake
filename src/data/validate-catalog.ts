@@ -174,11 +174,17 @@ export function validateCatalog(catalog: Catalog): void {
   validateReferences(catalog.transport.productIds, 'transport.productIds');
 
   const { temperatures, shelfLives } = catalog.storage;
-  validateUnique(temperatures.flatMap(({ productIds }) => productIds), 'storage.temperatures.productIds');
+  const temperatureProductIds = temperatures.flatMap(({ productIds }) => productIds);
+  validateUnique(temperatureProductIds, 'storage.temperatures.productIds');
   validateUnique(shelfLives.flatMap(({ productIds }) => productIds), 'storage.shelfLives.productIds');
   for (const [index, rule] of temperatures.entries()) {
     validateReferences(rule.productIds, `storage.temperatures[${index}].productIds`);
     validateRange(rule.temperatureC, `storage.temperatures[${index}].temperatureC`, false);
+  }
+  for (const { id } of catalog.products) {
+    if (!temperatureProductIds.includes(id)) {
+      fail('storage.temperatures.productIds', `для позиции «${id}» отсутствует температура хранения`);
+    }
   }
   for (const [index, rule] of shelfLives.entries()) {
     validateReferences(rule.productIds, `storage.shelfLives[${index}].productIds`);

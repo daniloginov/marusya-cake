@@ -65,6 +65,8 @@ type BentoId = Extract<ProductId, 'bento' | 'bento-maxi'>;
 type ProductScope = readonly [ProductId, ...ProductId[]];
 export type ContactId = 'telegram' | 'max' | 'whatsapp';
 export type BentoKitItemId = 'candle' | 'card' | 'confetti' | 'bag' | 'gift-box' | 'spoon';
+export type GalleryCategoryId = 'bento' | 'bento-maxi' | 'large-cakes' | 'individual-desserts';
+export type FillingId = 'snickers' | 'chocolate-banana-caramel' | 'vanilla' | 'cherry-chocolate' | 'carrot-cranberry' | 'carrot';
 
 export interface Catalog {
   currency: 'RUB';
@@ -84,7 +86,7 @@ export interface Catalog {
       price: Unpriced<'individual'>;
     };
   };
-  fillings: readonly (Identified & { description: string; note?: string })[];
+  fillings: readonly { id: FillingId; name: string; description: string; note?: string }[];
   packaging: {
     classic: { name: string; included: true };
     premium: {
@@ -93,10 +95,12 @@ export interface Catalog {
     };
     bentoKit: { items: readonly { id: BentoKitItemId; name: string }[] };
   };
-  galleryCategories: readonly (Identified & {
+  galleryCategories: readonly {
+    id: GalleryCategoryId;
+    name: string;
     productIds: ProductScope;
     sourcePhotoCount: number;
-  })[];
+  }[];
   contacts: readonly { id: ContactId; label: string; url: string }[];
   instagram: { label: string; url: string };
   delivery: {

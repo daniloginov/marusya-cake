@@ -3,9 +3,10 @@ import type { ComponentProps } from 'astro/types';
 import CatalogCard from './CatalogCard.astro';
 import PageSection from './PageSection.astro';
 import { catalog } from '../data/catalog.ts';
+import type { FillingId } from '../data/catalog.types.ts';
 
 interface Props {
-  photos?: Readonly<Record<string, ComponentProps<typeof CatalogCard>['photo']>>;
+  photos?: Readonly<Partial<Record<FillingId, ComponentProps<typeof CatalogCard>['photo']>>>;
 }
 
 const { photos } = Astro.props;

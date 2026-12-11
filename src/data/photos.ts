@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import type { Catalog, FillingId, GalleryCategoryId } from './catalog.types.ts';
 import bento01 from '../assets/images/works/bento/bento-01.webp';
 import bento02 from '../assets/images/works/bento/bento-02.webp';
 import bento03 from '../assets/images/works/bento/bento-03.webp';
@@ -59,7 +60,7 @@ export const heroCollage: readonly Photo[] = [
   autumnBento,
 ];
 
-export const workPhotos: Readonly<Record<string, readonly Photo[]>> = {
+export const workPhotos = {
   'bento': [
     { src: bento01, alt: 'Бенто с рисунком синего ушастого персонажа в открытой коробке' },
     { src: bento02, alt: 'Белый бенто с красной маской и чёрной паутиной' },
@@ -93,7 +94,7 @@ export const workPhotos: Readonly<Record<string, readonly Photo[]>> = {
     { src: desserts05, alt: 'Шестнадцать конфет в бумажных капсулах с ореховым декором' },
     flowerCupcakes,
   ],
-};
+} satisfies Record<GalleryCategoryId, readonly Photo[]>;
 
 export const fillingPhotos = {
   'snickers': { src: snickers, alt: 'Слой карамели с арахисом над шоколадным коржом' },
@@ -102,9 +103,9 @@ export const fillingPhotos = {
   'cherry-chocolate': { src: cherryChocolate, alt: 'Тёмные коржи и вишнёвая прослойка в разрезе' },
   'carrot-cranberry': { src: carrotCranberry, alt: 'Морковные коржи со светлым кремом и клюквенной прослойкой' },
   'carrot': { src: carrot, alt: 'Морковные коржи с кремом и тонкой прослойкой карамели' },
-} satisfies Record<string, Photo>;
+} satisfies Record<FillingId, Photo>;
 
 export const packagingPhotos = {
   'classic': { src: classic, alt: 'Закрытая коробка с бордовым бантом и ложечкой' },
   'premium': { src: premium, alt: 'Торт в прозрачной круглой коробке с бордовой лентой' },
-} satisfies Record<string, Photo>;
+} satisfies Record<Exclude<keyof Catalog['packaging'], 'bentoKit'>, Photo>;
