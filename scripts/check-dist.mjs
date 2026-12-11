@@ -5,12 +5,25 @@ import { parse as parseMarkup } from '@astrojs/compiler-rs';
 import { parse as parseCss, walk as walkCss } from 'css-tree';
 import { decodeHTMLAttribute } from 'entities';
 import { catalog } from '../src/data/catalog.ts';
+import { siteUrl, socialImage } from '../src/data/site.ts';
 
-const site = new URL('https://marusya.invalid/');
+const site = new URL(siteUrl);
+const sitemapUrl = new URL('sitemap.xml', site).href;
+const imageUrl = new URL(socialImage.path, site).href;
+const seoValues = {
+  canonical: siteUrl,
+  'og:url': siteUrl,
+  'og:image': imageUrl,
+  'og:image:width': String(socialImage.width),
+  'og:image:height': String(socialImage.height),
+  'og:image:alt': socialImage.alt,
+  'Organization.url': siteUrl,
+};
 const externalLinks = new Set([...catalog.contacts.map(({ url }) => url), catalog.instagram.url]);
 const publicFiles = new Set([
   'index.html',
   'robots.txt',
+  'sitemap.xml',
   'fonts/cormorant-garamond-cyrillic.woff2',
   'fonts/cormorant-garamond-latin.woff2',
   'fonts/manrope-cyrillic.woff2',
@@ -21,6 +34,7 @@ const publicFiles = new Set([
   'images/brand/favicon.svg',
   'images/brand/logo-dark.svg',
   'images/brand/logo-light.svg',
+  socialImage.path.slice(1),
   'images/messengers/max.svg',
   'images/messengers/telegram.svg',
   'images/messengers/whatsapp.svg',
@@ -76,6 +90,9 @@ export function inspectDist(root) {
     }
   }
   if (!files.has('index.html')) report('index.html', 'отсутствует HTML production-сборки');
+  for (const path of ['robots.txt', 'sitemap.xml', socialImage.path.slice(1)]) {
+    if (!files.has(path)) report(path, 'отсутствует SEO-ресурс production-сборки');
+  }
 
   function checkUrl(raw, path, context, { navigation = false } = {}) {
     const value = raw.trim();
@@ -149,6 +166,7 @@ export function inspectDist(root) {
     const { ast, diagnostics } = parseMarkup(markup);
     for (const diagnostic of diagnostics) report(path, `ошибка разбора разметки — ${diagnostic.text ?? diagnostic.message}`);
     const ids = new Set();
+    const seo = new Map(Object.keys(seoValues).map(key => [key, []]));
     idsByFile.set(path, ids);
 
     for (const node of walkAst(ast)) {
@@ -169,9 +187,15 @@ export function inspectDist(root) {
         report(path, `недопустимый элемент <${tag}>`);
       }
       if (tag === 'style') checkStyles(node.children.map(child => child.value ?? '').join(''), path);
+      const canonical = path === 'index.html' && tag === 'link' && attrs.get('rel')?.toLowerCase() === 'canonical';
+      if (canonical) seo.get('canonical').push(attrs.get('href'));
+      if (tag === 'meta' && attrs.get('property')?.startsWith('og:')) {
+        seo.get(attrs.get('property'))?.push(attrs.get('content'));
+      }
       if (tag === 'script' && attrs.get('type') === 'application/ld+json') {
         try {
-          JSON.parse(node.children.map(child => child.value ?? '').join(''));
+          const schema = JSON.parse(node.children.map(child => child.value ?? '').join(''));
+          if (schema?.['@type'] === 'Organization') seo.get('Organization.url').push(schema.url);
         } catch {
           report(path, 'некорректный JSON-LD');
         }
@@ -188,7 +212,7 @@ export function inspectDist(root) {
             (['id', 'class', 'alt', 'title'].includes(key) && (internalMarker.test(value) || placeholderText.test(value)))) {
           report(path, 'маркер dev-заглушки');
         }
-        if (urlAttributes.has(key)) {
+        if (urlAttributes.has(key) && !(canonical && key === 'href')) {
           checkUrl(value, path, `<${tag} ${key}>`, {
             navigation: tag === 'a' && key === 'href',
           });
@@ -206,16 +230,35 @@ export function inspectDist(root) {
             /^url\(/i.test(value)) checkStyles(value, path, 'value');
       }
     }
+
+    if (path === 'index.html') {
+      for (const [key, expected] of Object.entries(seoValues)) {
+        const values = seo.get(key);
+        if (values.length !== 1 || values[0] !== expected) {
+          report(path, `ожидалось одно корректное значение ${key} — ${expected}`);
+        }
+      }
+    }
   }
 
   for (const path of files) {
-    if (!/\.(?:html|svg|css|js)$/.test(path)) continue;
+    if (!/\.(?:html|svg|css|js|xml|txt)$/.test(path)) continue;
     const source = readFileSync(join(root, path), 'utf8');
     if (internalMarker.test(source)) report(path, 'ссылка на внутренние материалы или dev-заглушку');
     try {
       if (/\.(?:html|svg)$/.test(path)) checkMarkup(source, path);
       if (path.endsWith('.css')) checkStyles(source, path);
       if (path.endsWith('.js')) checkMarkup(`<script>${source}</script>`, path);
+      if (path === 'robots.txt') {
+        const sitemaps = [...source.matchAll(/^Sitemap:[ \t]*([^\s]+)[ \t]*\r?$/gim)];
+        if (sitemaps.length !== 1 || sitemaps[0][1] !== sitemapUrl) {
+          report(path, `ожидалась одна директива Sitemap — ${sitemapUrl}`);
+        }
+      }
+      if (path === 'sitemap.xml') {
+        const sitemap = /^\s*(?:<\?xml [^?]+\?>\s*)?<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">\s*<url>\s*<loc>([^<]+)<\/loc>\s*<\/url>\s*<\/urlset>\s*$/.exec(source);
+        if (sitemap?.[1] !== siteUrl) report(path, `карта сайта должна содержать один URL — ${siteUrl}`);
+      }
     } catch (error) {
       report(path, `не удалось проверить содержимое — ${error.message}`);
     }
