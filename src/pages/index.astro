@@ -17,11 +17,12 @@ import { catalog } from '../data/catalog.ts';
 
 const { siteName } = catalog.branding;
 const description = 'Авторская кондитерская в Уфе';
+const metaDescription = 'Marusya Cake — авторская кондитерская Маргариты в Уфе. Бенто, торты и десерты на заказ, начинки, примеры работ, цены и условия самовывоза.';
 ---
 
 <BaseLayout
-  title={siteName}
-  description={`${siteName} — ${description}.`}
+  title={`${siteName} — торты и десерты на заказ в Уфе`}
+  description={metaDescription}
 >
   <Header slot="header" />
   <Hero {description} />

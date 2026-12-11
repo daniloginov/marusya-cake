@@ -10,6 +10,7 @@ const site = new URL('https://marusya.invalid/');
 const externalLinks = new Set([...catalog.contacts.map(({ url }) => url), catalog.instagram.url]);
 const publicFiles = new Set([
   'index.html',
+  'robots.txt',
   'fonts/cormorant-garamond-cyrillic.woff2',
   'fonts/cormorant-garamond-latin.woff2',
   'fonts/manrope-cyrillic.woff2',
@@ -17,6 +18,7 @@ const publicFiles = new Set([
   'fonts/manrope-latin-ext.woff2',
   'fonts/cormorantgaramond-OFL.txt',
   'fonts/manrope-OFL.txt',
+  'images/brand/favicon.svg',
   'images/brand/logo-dark.svg',
   'images/brand/logo-light.svg',
   'images/messengers/max.svg',
@@ -75,9 +77,8 @@ export function inspectDist(root) {
   }
   if (!files.has('index.html')) report('index.html', 'отсутствует HTML production-сборки');
 
-  function checkUrl(raw, path, context, { navigation = false, emptyIcon = false } = {}) {
+  function checkUrl(raw, path, context, { navigation = false } = {}) {
     const value = raw.trim();
-    if (emptyIcon && value === 'data:,') return;
     if (!value) {
       report(path, `пустая ссылка (${context})`);
       return;
@@ -168,6 +169,13 @@ export function inspectDist(root) {
         report(path, `недопустимый элемент <${tag}>`);
       }
       if (tag === 'style') checkStyles(node.children.map(child => child.value ?? '').join(''), path);
+      if (tag === 'script' && attrs.get('type') === 'application/ld+json') {
+        try {
+          JSON.parse(node.children.map(child => child.value ?? '').join(''));
+        } catch {
+          report(path, 'некорректный JSON-LD');
+        }
+      }
       if (attrs.has('id')) {
         const id = attrs.get('id');
         if (ids.has(id)) report(path, `повторяющийся HTML ID — ${id}`);
@@ -183,7 +191,6 @@ export function inspectDist(root) {
         if (urlAttributes.has(key)) {
           checkUrl(value, path, `<${tag} ${key}>`, {
             navigation: tag === 'a' && key === 'href',
-            emptyIcon: tag === 'link' && key === 'href' && attrs.get('rel') === 'icon',
           });
         }
         if (key === 'srcset' || key === 'imagesrcset') {

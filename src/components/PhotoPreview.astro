@@ -9,7 +9,7 @@ interface Props {
 
 const { photo: { src, alt }, sizes } = Astro.props;
 const maxWidth = Math.min(800, src.width);
-const widths = [...[180, 280, 400, 560].filter(width => width < maxWidth), maxWidth];
+const widths = [...[180, 280, 320, 400, 560].filter(width => width < maxWidth), maxWidth];
 ---
 
 <a
@@ -20,7 +20,7 @@ const widths = [...[180, 280, 400, 560].filter(width => width < maxWidth), maxWi
   aria-label={`Увеличить фото: ${alt}`}
   style={{ '--photo-width': `${src.width}px` }}
 >
-  <Image {src} {alt} {widths} {sizes} width={maxWidth} format="webp" loading="lazy" decoding="async" />
+  <Image {src} {alt} {widths} sizes={`auto, ${sizes}`} width={maxWidth} format="webp" loading="lazy" decoding="async" />
 </a>
 
 <style>

@@ -8,7 +8,8 @@ import { catalog } from '../src/data/catalog.ts';
 
 const fixtures = {
   'index.html': `<!doctype html><html lang="ru"><head>
-    <link rel="icon" href="data:,">
+    <link rel="icon" type="image/svg+xml" href="/images/brand/favicon.svg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization"}</script>
     <link rel="stylesheet" href="/_astro/index.Hash.css">
     <script type="module" src="/_astro/index.Hash.js"></script>
     </head><body>
@@ -20,6 +21,8 @@ const fixtures = {
   '_astro/index.Hash.js': 'document.querySelector("main");',
   '_astro/bento-01.Hash.webp': 'fixture',
   'fonts/manrope-latin.woff2': 'fixture',
+  'images/brand/favicon.svg': '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>',
+  'robots.txt': 'User-agent: *\nDisallow:\n',
 };
 
 function withDist(t, files = {}, appendHtml = '') {
@@ -38,7 +41,7 @@ function withDist(t, files = {}, appendHtml = '') {
 }
 
 test('dist принимает локальные ресурсы, кодированный якорь и согласованную ссылку', t => {
-  assert.deepEqual(inspectDist(withDist(t)), { fileCount: 5, issues: [] });
+  assert.deepEqual(inspectDist(withDist(t)), { fileCount: 7, issues: [] });
 });
 
 const invalidBuilds = [
@@ -65,6 +68,8 @@ const invalidBuilds = [
     [/JavaScript.*sendBeacon/, /недопустимый атрибут ping/, /JavaScript.*localStorage/]],
   ['битый импорт JavaScript', { '_astro/index.Hash.js': 'import("./missing.Hash.js");' }, '',
     [/локальный ресурс отсутствует.*missing\.Hash\.js/]],
+  ['невалидный JSON-LD', {}, '<script type="application/ld+json">{"@context":}</script>',
+    [/некорректный JSON-LD/]],
 ];
 
 for (const [name, files, html, diagnostics] of invalidBuilds) {

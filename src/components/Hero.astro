@@ -34,9 +34,10 @@ const transparentPixel = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEA
           width={240}
           height={240}
           fit="cover"
-          widths={[144, 240, 384, 512, 768]}
+          widths={[144, 240, 280, 384, 512, 768]}
           {sizes}
           loading="eager"
+          fetchpriority={index === 0 ? 'high' : undefined}
         />
       </picture>
     ))}
@@ -44,6 +45,16 @@ const transparentPixel = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEA
 </section>
 
 <style>
+  @font-face {
+    font-family: "Hero Georgia";
+    src: local("Georgia");
+    size-adjust: 86%;
+  }
+
+  .hero h1 {
+    font-family: "Cormorant Garamond", "Hero Georgia", Georgia, "Times New Roman", serif;
+  }
+
   .hero__collage {
     display: grid;
     grid-auto-flow: column;
